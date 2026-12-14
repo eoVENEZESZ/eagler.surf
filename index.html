@@ -119,7 +119,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000
 requestAnimationFrame(loop);
 
 /* ===== plataforma: navegação, modos, ranking online, configurações ===== */
-const API_URL='';/* COLOQUE AQUI a URL da API no Render para ligar o ranking global */
+const API_URL='https://eagle-surf-api.onrender.com';/* COLOQUE AQUI a URL da API no Render para ligar o ranking global */
 const pid=(()=>{try{let v=localStorage.getItem('es_pid');if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2));localStorage.setItem('es_pid',v)}return v}catch(e){return'anon-'+Math.random().toString(16).slice(2)}})();
 const LB=p=>{$('lb').style.width=p+'%'},fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const saveCfg=()=>{try{localStorage.setItem('es_cfg',JSON.stringify(cfg))}catch(e){}};
