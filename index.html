@@ -69,7 +69,7 @@ h1{font-size:clamp(26px,6vw,40px);font-style:italic;font-weight:900;margin-botto
 <section class="pg on" id="pg-home"><div class="hero"><div class="logo">EAGLE<br>SURF</div><div class="sub">O QUE VAMOS JOGAR HOJE?</div><button class="btn" data-p="modes">JOGAR AGORA</button></div><div class="grid" id="hg"></div></section>
 <section class="pg" id="pg-modes"><h1>Modos de jogo</h1><p class="mut">Escolha como quer correr.</p><div class="grid" id="mg"></div></section>
 <section class="pg" id="pg-rank"><h1>Ranking global</h1><div class="tabs"><button class="on" data-m="solo">SOLO</button><button data-m="nocoin">NO COIN</button><button data-r="1">↻ Atualizar</button></div><div id="rkp"></div><div id="rkme"></div><div id="rkl"></div><h3 id="hh" style="margin-top:18px"></h3><div id="rkh"></div></section>
-<section class="pg" id="pg-settings"><h1>Configurações</h1><b>Nome de jogador</b><input class="nm" maxlength="16" placeholder="Seu nome (2 a 16 caracteres)"><br><b>Gráficos</b><div class="opt"><button data-q="low">Baixo</button><button data-q="mid">Médio</button><button data-q="high">Alto</button></div><b>Som</b><div class="opt"><button data-s="1">Ligado</button><button data-s="0">Desligado</button></div><p class="mut">Use Baixo em celulares mais fracos.</p></section>
+<section class="pg" id="pg-settings"><h1>Configurações</h1><b>Personagem</b><div class="opt"><button data-k="eagle">Águia</button><button data-k="santa">Papai Noel</button><button data-k="skeleton">Esqueleto</button><button data-k="panettone">Panetone</button><button data-k="gift">Presente</button></div><b>Nome de jogador</b><input class="nm" maxlength="16" placeholder="Seu nome (2 a 16 caracteres)"><br><b>Gráficos</b><div class="opt"><button data-q="low">Baixo</button><button data-q="mid">Médio</button><button data-q="high">Alto</button></div><b>Som</b><div class="opt"><button data-s="1">Ligado</button><button data-s="0">Desligado</button></div><p class="mut">Use Baixo em celulares mais fracos.</p></section>
 </main></div>
 <div class="ov" id="pause"><h2>PAUSADO</h2><button class="btn" id="resume">CONTINUAR</button><button class="btn s" id="pmenu">MENU</button></div>
 <div class="ov" id="over"><h2>FIM DE JOGO</h2><div id="nb" style="font-weight:900;color:#7dffb0;display:none">NOVO RECORDE!</div>
@@ -145,6 +145,11 @@ else for(let i=0;i<5;i++)addCoin(x,1+1.5*Math.sin(Math.PI*i/4),SPAWN-3.2+i*1.6)}
 hist[l]=(t||p.cl===l)?0:hist[l]+1}}
 function clearWorld(){for(const o of obs)W.remove(o.m);for(const c of cn)if(!c.got)W.remove(c.m);obs=[];cn=[];hist.fill(9);plan=null;prevExt=0;rowAcc=0}
 /* ---------- player (eagle) ---------- */
+  const SKINS={eagle:{n:'Águia',c:[0x6d4326,0xf4efe6,0xffb300]},santa:{n:'Papai Noel',c:[0xd32f2f,0xffffff,0x222222]},skeleton:{n:'Esqueleto',c:[0xf0f0f0,0x9e9e9e,0x222222]},panettone:{n:'Panetone',c:[0xd4a04a,0xfff3c4,0xe53935]},gift:{n:'Presente',c:[0x2e7d32,0xc62828,0xffc400]}};
+let skin='eagle';
+function applySkin(k){skin=k;const s=SKINS[k];const[a,b,c]=s.c;
+body.children.forEach((o,i)=>{if(o.material&&o.material.color&&o.material.color.getHex()===0x6d4326)o.material=M(a)});
+mBr.color.setHex(a);mWf.color.setHex(b);mGd.color.setHex(c);}
 const P=new THREE.Group();S.add(P);
 const mBr=M(0x6d4326),mWf=M(0xf4efe6),mGd=M(0xffb300),mBk=M(0x111111),mSc=M(0xe53935);
 const ball=(r,m,sx,sy,sz,x,y,z)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.scale.set(sx,sy,sz);o.position.set(x,y,z);return o};
@@ -260,4 +265,6 @@ if(d.p)go(d.p);else if(d.play)startGame(d.play);else if(d.m){rm=d.m;loadRank()}e
 $('orank').onclick=()=>{toMenu();go('rank')};
 syncNames();applyQ();go('home');LB(70);
 let fr=0;(function w(){if(++fr<12)return requestAnimationFrame(w);LB(100);setTimeout(()=>$('load').classList.add('off'),300)})();
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;applySkin(b.dataset.k);document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('es_skin',b.dataset.k)}catch(e){}});
+try{applySkin(localStorage.getItem('es_skin')||'eagle')}catch(e){applySkin('eagle')}
 </script></body></html>
