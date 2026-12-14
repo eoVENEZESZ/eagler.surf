@@ -189,6 +189,7 @@ const SKY=[0x7fc8ff,0xff9d63,0x141a4a,0xffb08a].map(c=>new THREE.Color(c)),tc=ne
 function sky(t){const p=(t/45)%4,i=p|0;tc.copy(SKY[i]).lerp(SKY[(i+1)%4],p-i);bg.copy(tc);S.fog.color.copy(tc);const l=tc.r*.3+tc.g*.59+tc.b*.11;hemi.intensity=.35+l*.8;sun.intensity=.2+l*.9;pl.intensity=(1-l)*1.5}
 function update(dt){const play=state==='play';
 if(play){tPlay+=dt;speed=Math.min(44,18+tPlay*.33);dist+=speed*dt;rowAcc+=speed*dt}else speed=state==='menu'?9:0;
+if(play&&Math.floor(tPlay)!==Math.floor(tPlay-dt))tmr();                    
 const mv=speed*dt;
 for(const c of chunks){c.position.z+=mv;if(c.position.z-CH/2>20){c.position.z-=NCH*CH;fill(c)}}
 if(play){if(!plan)plan=makePlan();const gap=16-6*Math.min(1,tPlay/150);if(rowAcc>=prevExt+plan.ext+gap){spawnPlan(plan);prevExt=plan.ext;plan=null;rowAcc=0}}
